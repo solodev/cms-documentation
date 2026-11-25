@@ -59,103 +59,83 @@ The blog module comes with pre-configured entries that you can customize by acce
 
 {% endtab %}
 
-{% tab title="Step 2: Create Your Blog List Page" %}
+{% tab title="Step 2: Add Blog to the index page" %}
 
-1. Navigate to `Websites > example.com > web files > content`
+For this tutorial, we'll create a blog folder under **www**. You can add the blog to any section you prefer.
+
+1. Navigate to **www**
 <ul style="padding-left: 50px;">
-  <li><a href="/websites/folder-overview/add-folder/">Create a folder</a> called <code>blog</code></li>
-  <li>In the blog folder, <a href="/websites/folder-overview/add-file/">create a new code file</a> called <code>blog-repeater.tpl</code></li>
+  <li>In <strong>Websites</strong>, click <strong>www</strong> in the left tree</li>
+  <li>Click the <strong>+ Add</strong> button and select <strong>Add Folder</strong></li>
 </ul>
 
-2. Add the blog code using the example template provided below.
+2. [Add the folder](/websites/folder-overview/add-folder/)
+<ul style="padding-left: 50px;">
+  <li>Name your folder <code>blog</code> and give it the title <strong>Blog</strong></li>
+  <li>Click <span class="text-blue">Submit</span>.</li>
+</ul>
 
-```html blog-repeater.tpl
-<div class="container my-6">
-  <div class="row text-center justify-content-center">
-    <div class="col-md-8 col-xxl-7">
-      <h1>Blog</h1>
-      <p class="fs-5">With the Blog module, you can customize the experience to drive your SEO. Publish news, articles, and more using simple fields.</p>
-    </div>
-  </div>
-  <div class="mt-5">
-    [repeater id="" order="start_time desc"]
-      <div class="row border-bottom py-4">
-        <div class="col-lg-3">
-          [is_set value="{{post_image}}"]	
-            <img alt="{{event_title}}" src="[get_asset_file_url id='{{post_image}}']" class="w-100">
-          [/is_set]
-          [is_empty value="{{post_image}}"]
-            <img alt="{{event_title}}" class="w-100" src="/_/images/blog-1.png" />
-          [/is_empty]
-        </div>
-        <div class="col-lg-9 ps-lg-3 mt-4 mt-lg-0">
-          <h2><a aria-label="Read more" href="{{path}}">{{event_title}}</a></h2>
-          <p class="text-muted fs-6">[print_date format="M. d, Y g:i a" timestamp="{{start_time}}"]</p>
-          <p>{{post_intro}}</p>
-          <p><a aria-label="Read more" href="{{path}}"><strong>Read More</strong></a></p>
-        </div>
-      </div>
-    [/repeater]
-  </div>
-</div>
-```
+3. In the blog folder, [create a page](/websites/add-page/) called `index.stml`. Give your page a Title, and select a Template (optional).
 
-<!-- {{{event_title}}} -->
+4. In the `index.stml`, find the vertical icon rail on the left edge of the page canvas. Module is the fourth icon from the top. Drag it onto an empty region of the canvas.
 
-!!!danger Important!
-You need to add the ID number of your calendar module to the repeater shortcode within the `id=""` attribute.
+<img src="../../../Images/modules/add-module-drag-and-drop.png" alt="Drag and drop modules" class="border mb-4">
+
+5. Search and select the blog module. Click **Choose**. This will insert the blog module into the page.
+
+<img src="../../../Images/modules/blog/blog-select-module.png" alt="Modules select modal" class="border mb-4" style="width: 85%;">
+
+6. Click **Publish** to make the page live.
+
+!!!warning Note:
+Newer CMS versions already include a repeater file in the Blog module. If yours doesn't, complete steps 7 and 8.
 !!!
 
-3. Click <span class="text-blue">Publish</span>.
+7. Download [blog-repeater.tpl](blog-repeater.tpl), open it, and add your blog module's ID to the `id=""` attribute in the repeater shortcode.
 
-4. Navigate to `Websites > example.com > www`
+8. Add the repeater to the module:
 <ul style="padding-left: 50px;">
-  <li><a href="/websites/folder-overview/add-folder/">Create a folder</a> called <code>blog</code></li>
-  <li>In the blog folder, <a href="/websites/add-page/">create a page</a> called <code>index.stml</code></li>
-  <li>Give your page a Title, and select a Template (optional)</li>
+  <li>In your Module, click <strong>Modify</strong></li>
+  <li>Under <strong>Websites Properties</strong>
+    <ul style="padding-left: 50px;">
+      <li>Click <strong>Upload Repeater Template</strong> and upload <code>blog-repeater.tpl</code></li>
+    </ul>
+  </li>
+  <li>Click <span class="text-blue">Submit</span></li>
 </ul>
-
-5. [Insert your blog repeater file](/websites/page-overview/#add-a-file-to-page) into the page you just created.
-
-6. Click <span class="text-blue">Publish</span>.
-
-7. Go to your website and refresh the page to see your blog in action.
-
-<img src="../../../Images/modules/blog/blog-list.jpg" alt="Blog Repeater on Page">
 
 {% endtab %}
 
-{% tab title="Step 3: Create Your Blog Detail Page" %}
+{% tab title="Step 3: Add Blog to the detail page" %}
 
-1. Navigate to `web files > content > blog` and [create a new code file](/websites/folder-overview/add-file/) called `blog-detail.tpl`.
+1. In the blog folder, [create a page](/websites/add-page/) called `detail.stml`. Give your page a Title, and select a Template (optional).
 
-2. Add the blog detail code using the example template provided below.
+2. In the `detail.stml`, find the vertical icon rail on the left edge of the page canvas. Module is the fourth icon from the top. Drag it onto an empty region of the canvas.
 
-```html blog-detail.tpl
-<div class="container py-4">
-  <div class="py-3">
-    <a href="/blog/"><strong><span class="bi bi-arrow-left pe-2"></span>Back to Blog</strong></a>
-  </div>
-  <article>
-    [entry]
-      <h1 class="h2 mt-4">{{event_title}}</h1>
-      <p class="mt-1"><em>{{post_intro}}</em></p>
-      <hr class="border-top border-primary border-2 opacity-75">
-      <div class="mt-4">
-        {{post_content}}
-      </div>
-    [/entry]
-  </article>
-</div>
-```
+<img src="../../../Images/modules/add-module-drag-and-drop.png" alt="Drag and drop modules" class="border mb-4">
 
-3. Click <span class="text-blue">Publish</span>.
+3. Search and select the blog module. Click **Choose**. This will insert the blog module into the page.
 
-4. Navigate to `www > blog` and [create a new page](/websites/add-page/) called `detail.stml`. Select a template (optional).
+<img src="../../../Images/modules/blog/blog-select-module.png" alt="Modules select modal" class="border mb-4" style="width: 85%;">
 
-5. [Insert your blog detail file](/websites/page-overview/#add-a-file-to-page) into the page you just created.
+4. Click **Publish** to make the page live.
 
-6. Click <span class="text-blue">Publish</span>.
+!!!warning Note:
+Newer CMS versions already include a detail file in the Blog module. If yours does, skip to step 7.
+!!!
+
+5. Download the [blog-detail.tpl](/modules/catalog/blog/blog-detail.tpl) file.
+
+6. Add the detail to the module:
+<ul style="padding-left: 50px;">
+  <li>In your Module, click <strong>Modify</strong></li>
+  <li>Under <strong>Websites Properties</strong>
+    <ul style="padding-left: 50px;">
+      <li>Click <strong>Upload Display Template</strong> and upload the detail.tpl</li>
+    </ul>
+  </li>
+  <li>Click <span class="text-blue">Submit</span></li>
+</ul>
 
 7. Map your Module to your page:
 <ul style="padding-left: 50px;">
@@ -169,15 +149,7 @@ You need to add the ID number of your calendar module to the repeater shortcode 
   <li>Click <span class="text-blue">Submit</span></li>
 </ul>
 
-!!!danger Important!
-If you already have entries added to your module, their cached data (including the URL used to link to them) won't reflect the change until it's refreshed. To do this, go to **Modify**, scroll to Advanced, check the **Resync Cache (On Submit)** option, and then click <span class="text-blue">Submit</span> -- this refreshes every entry's cache without resaving the entries themselves, so it won't re-trigger assignment workflows, tickler emails, or change any entry's Modified date.
-!!!
-
-8. Go to your website, refresh the blog page, and click on an entry
-
-<img src="../../../Images/modules/blog/blog-detail.jpg" alt="Blog Detail on Page">
-
-{% endtab %}                    
+{% endtab %}
 
 {% endtabs %}
 
