@@ -59,69 +59,7 @@ The documents module comes with pre-configured entries that you can customize by
 
 {% endtab %}
 
-{% tab title="Step 2: Create your Documents repeater" %}
-
-!!!Note:
-Newer CMS versions already include a repeater file in the Documents module. If yours does, skip to **Step 3**.
-!!!
-
-1. Navigate to `Websites > example.com > web files > content`
-<ul style="padding-left: 50px;">
-  <li><a href="/websites/folder-overview/add-folder/">Create a folder</a> called <code>documents</code></li>
-  <li>In the documents folder, <a href="/websites/folder-overview/add-file/">create a new code file</a> called <code>documents-repeater.tpl</code></li>
-</ul>
-
-2. Add the quick links code using the example template provided below.
-
-```html documents-repeater.tpl
-<div class="table-responsive">
-  <table class="table table-striped align-middle">
-    <thead>
-      <tr>
-        <th scope="col">Title</th>
-        <th scope="col">Type</th>
-        <th scope="col" class="text-end">Download</th>
-      </tr>
-    </thead>
-    <tbody>
-      [repeater id="" display_type="news" order="event_title asc"]
-        <tr>
-          <td>{{event_title}}</td>
-          <td>{{doc_type}}</td>
-          <td class="text-end">
-            <a href="[get_asset_file_url id='{{doc_file}}']" class="btn btn-sm btn-primary text-white" target="_blank" rel="noopener noreferrer" aria-label="Download {{event_title}}">
-              <i class="bi bi-download me-1" aria-hidden="true"></i>
-            </a>
-          </td>
-        </tr>
-      [/repeater]
-    </tbody>
-  </table>
-</div>
-
-```
-
-<!-- {{{event_title}}} -->
-
-!!!danger Important!
-You need to add the ID number of your documents module to the repeater shortcode within the `id=""` attribute.
-!!!
-
-3. Click <span class="text-blue">Publish</span>.
-
-4. Open your homepage `index.stml` or the desired page where you want to add the documents.
-
-5. [Insert your documents file](/websites/page-overview/#add-a-file-to-page) into the page.
-
-6. Click <span class="text-blue">Publish</span>.
-
-7. Go to your website and refresh the page to see your documents in action.
-
-<img src="../../../Images/modules/documents-result.png" alt="Drag and drop modules" class="border mb-4">
-
-{% endtab %}
-
-{% tab title="Step 3: Add Documents to your page" %}
+{% tab title="Step 2: Add Documents to your page" %}
 
 1. Open the desired page where you want to add the documents module.
 
