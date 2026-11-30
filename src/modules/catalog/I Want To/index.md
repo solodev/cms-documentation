@@ -59,50 +59,19 @@ The module includes pre-built entries that you can personalize by editing the mo
 
 {% endtab %}
 
-{% tab title="Step 2: Create your I Want To List Page" %}
+{% tab title="Step 2: Add I Want To to your page" %}
 
-1. Navigate to `Websites > example.com > web files > content`
-<ul style="padding-left: 50px;">
-  <li><a href="/websites/folder-overview/add-folder/">Create a folder</a> called <code>i-want-to</code></li>
-  <li>In the i-want-to folder, <a href="/websites/folder-overview/add-file/">create a new code file</a> named <code>i-want-to-repeater.tpl</code></li>
-</ul>
+1. Open the desired page where you want to add the I Want To module.
 
-2. Add the I Want To code using the example template provided below.
+2. Find the vertical icon rail on the left edge of the page canvas. Module is the fourth icon from the top. Drag it onto an empty region of the canvas.
 
-```html i-want-to-repeater.tpl
-<div class="container mt-4">
-  <ul class="list-unstyled">
-    [repeater id="" type="datatable"]
-    <li>
-      [cond type="is" subject="{{external_link}}" value="1"]
-        <a href="{{link}}" target="_blank">
-      [/cond]
-      [cond type="is_not" subject="{{external_link}}" value="1"]
-        <a href="{{link}}">
-      [/cond]
-        {{link_name}}
-      </a>
-    </li>
-    [/repeater]
-  </ul>
-</div>
-```
+<img src="../../../Images/modules/add-module-drag-and-drop.png" alt="Drag and drop modules" class="border mb-4">
 
-<!-- {{{event_title}}} -->
+3. Search and select the I Want To module. Click **Choose**. This will insert the I Want To module into the page.
 
-!!!danger Important!
-You need to add the ID number of your I Want To module to the repeater shortcode within the `id=""` attribute.
-!!!
+4. Click <span class="text-blue">Publish</span>.
 
-3. Click <span class="text-blue">Publish</span>.
-
-4. Open your homepage `index.stml` or the desired page where you want to add the I Want To listing.
-
-5. [Insert your I Want To file](/websites/page-overview/#add-a-file-to-page) into the page.
-
-6. Click <span class="text-blue">Publish</span>.
-
-7. Go to your website and refresh the page to see your I Want To in action.
+5. Go to your website and refresh the page to see your I Want To in action.
 
 {% endtab %}
 
