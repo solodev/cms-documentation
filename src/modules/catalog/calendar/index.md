@@ -6,11 +6,11 @@
   <div class="inner">
     <img src="../../../images/modules/calendar/calendar3.svg" alt="Calendar Icon" style="width: 80px;">
     <div>
-      <h1 style="margin-left: 0; font-size: 2rem; margin-bottom: 0.25rem; color: #222;">Calendar</h1>
-      <p style="padding-left: 2rem; margin-bottom: 0; color: #222;">Promote events and keep your audience connected with a dynamic calendar.</p>
+      <h1>Calendar</h1>
+      <p>Promote events and keep your audience connected with a dynamic calendar.</p>
     </div>
   </div>
-  <a href="https://solodev-marketplace.s3.us-east-1.amazonaws.com/modules/calendar/latest.zip" class="btn-blue-lg"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="20" height="20" fill="#fff"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg></span>DOWNLOAD</a>
+  <a href="https://solodev-marketplace.s3.us-east-1.amazonaws.com/modules/calendar/latest.zip" rel="noopener noreferrer" target="_blank" class="btn-blue-lg"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="20" height="20" fill="#fff"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg></span>DOWNLOAD</a>
 </div>
 
 The Solodev Calendar Module makes it simple to schedule, organize, and showcase upcoming events on your website. Publish details with rich descriptions, add categories, and ensure your community never misses an important date.
@@ -21,12 +21,10 @@ The Solodev Calendar Module makes it simple to schedule, organize, and showcase 
 
 - **Keep your audience engaged and informed** – Share everything from community meetups to major announcements. Ensure visitors stay connected with your brand and up-to-date on what’s next.
 
-## Before You Start
+## Prerequisites
 
-Make sure you have:
-
-- A [Solodev CMS](/quickstart) installation
-- A [Website](/websites/add-website/) set up in your workspace
+- Have a [Solodev CMS](/quickstart).
+- Have a [Website](/websites/add-website/).
 
 !!!Note: 
 We use Bootstrap 5 in our packages. You can update your code to match your own framework, styles, or preferences as needed.
@@ -34,7 +32,7 @@ We use Bootstrap 5 in our packages. You can update your code to match your own f
 
 ## Step-by-Step Setup Guide
 
-These steps will guide you through the process of installing the Calendar Module and getting it live on your page.
+These steps will guide you through the process of installing the Calendar Module and adding it to your page.
 
 {% tabs %}
 
@@ -53,81 +51,63 @@ These steps will guide you through the process of installing the Calendar Module
   <li>Click <span class="text-blue">Submit</span>.</li>
 </ul>
 
-<p><img src="../../../images/modules/calendar/add-calendar.png" alt="Add Calendar" class="border" style="max-width: 60%;"></p>
+<p><img src="../../../images/modules/calendar/add-calendar.png" alt="Add Calendar" style="width: 60%;" class="border"></p>
 
 {% endtab %}
 
-{% tab title="Step 2: Create Your Calendar List Page" %}
+{% tab title="Step 2: Add Calendar to the index page" %}
 
-1. Navigate to `Websites > example.com > web files > content`
+For this tutorial, we'll create a calendar folder under **www**. You can add the calendar to any section you prefer.
+
+1. From **Modules**, click the back arrow
+
+2. In your CMS dashboard, click **Websites** in the left navigation menu and click your website
+
+3. Navigate to **www**
 <ul style="padding-left: 50px;">
-  <li><a href="/websites/folder-overview/add-folder/">Create a folder</a> called <code>calendar</code></li>
-  <li>In the calendar folder, <a href="/websites/folder-overview/add-file/">create a new code file</a> called <code>calendar-repeater.tpl</code></li>
+  <li>In <strong>Websites</strong>, click <strong>www</strong> in the left tree</li>
+  <li>Click the <strong>+ Add</strong> button and select <strong>Add Folder</strong></li>
 </ul>
 
-2. Add the calendar code using the example template provided below.
+4. [Add the folder](/websites/folder-overview/add-folder/)
+<ul style="padding-left: 50px;">
+  <li>Name your folder <code>calendar</code> and give it the title <strong>Calendar</strong></li>
+  <li>Click <span class="text-blue">Submit</span>.</li>
+</ul>
 
-```html calendar-repeater.tpl
-<div class="container">
-  <div class="text-center">
-    <h1>Calendar</h1>
-    <p class="fs-5">Promote events and keep your audience connected with a dynamic calendar.</p>
-  </div>
-  <div class="mt-5">
-    [repeater id="" order="start_time desc"]
-      <div class="row py-4 g-4">
-        <div class="col-lg-3 mt-0">
-          [is_set value="{{calendar_image}}"]	
-            <img alt="{{event_title}}" src="[get_asset_file_url id='{{calendar_image}}']" class="img-fluid w-100">
-          [/is_set]
-          [is_empty value="{{calendar_image}}"]
-            <img alt="{{event_title}}" class="img-fluid w-100" src="/_/images/calendar-1.jpg" />
-          [/is_empty]
-        </div>
-        <div class="col-lg-9 mt-4 mt-lg-0">
-          <h2><a aria-label="Read more" href="{{path}}">{{event_title}}</a></h2>
-          <p class="text-muted fs-6">[print_date format="M. d, Y g:i a" timestamp="{{start_time}}"]</p>
-          <p>{{calendar_intro}}</p>
-          <p><a aria-label="Read more" href="{{path}}"><strong>Read More</strong></a></p>
-        </div>
-      </div>
-    [/repeater]
-  </div>
-</div>
-```
+5. In the calendar folder, [create a page](/websites/add-page/) called `index.stml`. Give your page a Title, and select a Template (optional).
 
-<!-- {{{event_title}}} -->
+6. In the `index.stml`, find the vertical icon rail on the left edge of the page canvas. Module is the fourth icon from the top. Drag it onto an empty region of the canvas.
 
-!!!danger Important!
-You need to add the ID number of your calendar module to the repeater shortcode within the `id=""` attribute.
+<img src="../../../Images/modules/add-module-drag-and-drop.png" alt="Drag and drop modules" class="border mb-4">
+
+7. Search and select the calendar module. Click **Choose**. This will insert the calendar module into the page.
+
+8. Click **Publish** to make the page live.
+
+<img src="../../../Images/modules/calendar/calendar-page.jpg" alt="Calendar List Page" class="border mb-4">
+
+{% endtab %}
+
+{% tab title="Step 3: Add Calendar to the detail page" %}
+
+1. In the calendar folder, [create a page](/websites/add-page/) called `detail.stml`. Give your page a Title, and select a Template (optional).
+
+2. In the `detail.stml`, find the vertical icon rail on the left edge of the page canvas. Module is the fourth icon from the top. Drag it onto an empty region of the canvas.
+
+<img src="../../../Images/modules/add-module-drag-and-drop.png" alt="Drag and drop modules" class="border mb-4">
+
+3. Search and select the calendar module. Click **Choose**. This will insert the calendar module into the page.
+
+4. Click **Publish**.
+
+!!!warning Note:
+Newer CMS versions already include a detail file in the Calendar module. If yours does, skip to step 7.
 !!!
 
-3. Click <span class="text-blue">Publish</span>.
+5. On your computer, create a file named `calendar-detail.tpl` and add the code below.
 
-4. Navigate to `Websites > example.com > www`
-<ul style="padding-left: 50px;">
-  <li><a href="/websites/folder-overview/add-folder/">Create a folder</a> called <code>calendar</code></li>
-  <li>In the calendar folder, <a href="/websites/add-page/">create a page</a> called <code>index.stml</code></li>
-  <li>Give your page a Title, and select a Template (optional)</li>
-</ul>
-
-5. [Insert your calendar repeater file](/websites/page-overview/#add-a-file-to-page) into the page you just created.
-
-6. Click <span class="text-blue">Publish</span>.
-
-7. Go to your website and refresh the page to see your blog in action.
-
-<img src="../../../Images/modules/calendar/calendar-page.jpg" alt="Calendar List Page">
-
-{% endtab %}
-
-{% tab title="Step 3: Create Your Event Detail Page" %}
-
-1. [Create a file](/websites/folder-overview/add-file/) in your preferred location.
-
-2. Add the HTML code for your calendar list layout using the example code provided
-
-```html
+```html calendar-detail.tpl
 <div class="container">
   [entry]
     <article class="row justify-content-between mt-3">
@@ -151,27 +131,31 @@ You need to add the ID number of your calendar module to the repeater shortcode 
 </div>
 ```
 
-3. [Insert your calendar detail file](/websites/page-overview/#add-a-file-to-page) into the page you want to display the entries on.
+<!-- {{{event_title}}} -->
 
-4. Map your Module to your page:
+6. Add the detail to the module:
 <ul style="padding-left: 50px;">
   <li>In your Module, click <strong>Modify</strong></li>
   <li>Under <strong>Websites Properties</strong>
     <ul style="padding-left: 50px;">
-      <li>On <strong>Detail Page Template</strong>, select the .stml file for your detail page</li>
-      <li>Under <strong>Detail Folder Location</strong>, select the folder where your detail file is located</li>
+      <li>Click <strong>Upload Display Template</strong> and upload <code>calendar-detail.tpl</code></li>
     </ul>
   </li>
   <li>Click <span class="text-blue">Submit</span></li>
 </ul>
 
-!!!warning Important!
-If you already have entries added to your module, their cached data (including the URL used to link to them) won't reflect the change until it's refreshed. To do this, go to **Modify**, scroll to Advanced, check the **Resync Cache (On Submit)** option, and then click <span class="text-blue">Submit</span> -- this refreshes every entry's cache without resaving the entries themselves, so it won't re-trigger assignment workflows, tickler emails, or change any entry's Modified date.
-!!!
-
-5. Go to your website, refresh the calendar page, and click on an entry.
-
-<!-- <img src="../../../Images/modules/calendar/calendar-page.jpg" alt="Calendar" style="width: 90%; margin-bottom: 20px;"> -->
+7. To generate calendar entry paths, map your **Module** to your page:
+<ul style="padding-left: 50px;">
+  <li>In your Module, click <strong>Modify</strong></li>
+  <li>Under <strong>Websites Properties</strong>
+    <ul style="padding-left: 50px;">
+      <li>For <strong>Detail Page Template</strong>, select your detail page (<code>detail.stml</code>)</li>
+      <li>For <strong>Detail Folder Location</strong>, select the folder where your detail page is located (<code>calendar</code>)</li>
+    </ul>
+  </li>
+  <li>Under <strong>Advanced</strong>, check <strong>Refresh routes and cache in background (on Submit)</strong> to generate routes for existing entries</li>
+  <li>Click <span class="text-blue">Submit</span></li>
+</ul>
 
 {% endtab %}
 
