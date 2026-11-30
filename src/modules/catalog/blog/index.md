@@ -63,46 +63,33 @@ The blog module comes with pre-configured entries that you can customize by acce
 
 For this tutorial, we'll create a blog folder under **www**. You can add the blog to any section you prefer.
 
-1. Navigate to **www**
+1. From **Modules**, click the back arrow
+
+2. In your CMS dashboard, click **Websites** in the left navigation menu and click your website
+
+3. Navigate to **www**
 <ul style="padding-left: 50px;">
   <li>In <strong>Websites</strong>, click <strong>www</strong> in the left tree</li>
   <li>Click the <strong>+ Add</strong> button and select <strong>Add Folder</strong></li>
 </ul>
 
-2. [Add the folder](/websites/folder-overview/add-folder/)
+4. [Add the folder](/websites/folder-overview/add-folder/)
 <ul style="padding-left: 50px;">
   <li>Name your folder <code>blog</code> and give it the title <strong>Blog</strong></li>
   <li>Click <span class="text-blue">Submit</span>.</li>
 </ul>
 
-3. In the blog folder, [create a page](/websites/add-page/) called `index.stml`. Give your page a Title, and select a Template (optional).
+5. In the blog folder, [create a page](/websites/add-page/) called `index.stml`. Give your page a Title, and select a Template (optional).
 
-4. In the `index.stml`, find the vertical icon rail on the left edge of the page canvas. Module is the fourth icon from the top. Drag it onto an empty region of the canvas.
+6. In the `index.stml`, find the vertical icon rail on the left edge of the page canvas. Module is the fourth icon from the top. Drag it onto an empty region of the canvas.
 
 <img src="../../../Images/modules/add-module-drag-and-drop.png" alt="Drag and drop modules" class="border mb-4">
 
-5. Search and select the blog module. Click **Choose**. This will insert the blog module into the page.
+7. Search and select the blog module. Click **Choose**. This will insert the blog module into the page.
 
 <img src="../../../Images/modules/blog/blog-select-module.png" alt="Modules select modal" class="border mb-4" style="width: 85%;">
 
-6. Click **Publish** to make the page live.
-
-!!!warning Note:
-Newer CMS versions already include a repeater file in the Blog module. If yours doesn't, complete steps 7 and 8.
-!!!
-
-7. Download [blog-repeater.tpl](blog-repeater.tpl), open it, and add your blog module's ID to the `id=""` attribute in the repeater shortcode.
-
-8. Add the repeater to the module:
-<ul style="padding-left: 50px;">
-  <li>In your Module, click <strong>Modify</strong></li>
-  <li>Under <strong>Websites Properties</strong>
-    <ul style="padding-left: 50px;">
-      <li>Click <strong>Upload Repeater Template</strong> and upload <code>blog-repeater.tpl</code></li>
-    </ul>
-  </li>
-  <li>Click <span class="text-blue">Submit</span></li>
-</ul>
+8. Click **Publish** to make the page live.
 
 {% endtab %}
 
@@ -118,34 +105,55 @@ Newer CMS versions already include a repeater file in the Blog module. If yours 
 
 <img src="../../../Images/modules/blog/blog-select-module.png" alt="Modules select modal" class="border mb-4" style="width: 85%;">
 
-4. Click **Publish** to make the page live.
+4. Click **Publish**.
 
 !!!warning Note:
 Newer CMS versions already include a detail file in the Blog module. If yours does, skip to step 7.
 !!!
 
-5. Download the [blog-detail.tpl](/modules/catalog/blog/blog-detail.tpl) file.
+5. On your computer, create a file named `blog-detail.tpl` and add the code below.
+
+```html blog-detail.tpl
+[entry]
+<article>
+  <h1>{{event_title}}</h1>
+  <p class="text-body-secondary">
+    [print_date format="F j, Y" timestamp="{{start_time}}"]
+    [is_set value="{{post_author}}"]<span aria-hidden="true">&middot;</span> By {{post_author}}[/is_set]
+  </p>
+  [is_set value="{{post_image}}"]
+  [sub_is_set value="{{post_image_alt_tag}}"]
+  <img src="[get_asset_file_url id='{{post_image}}']" class="img-fluid mb-4" alt="{{post_image_alt_tag}}">
+  [/sub_is_set]
+  [sub_is_empty value="{{post_image_alt_tag}}"]
+  <img src="[get_asset_file_url id='{{post_image}}']" class="img-fluid mb-4" alt="{{event_title}}">
+  [/sub_is_empty]
+  [/is_set]
+  <p class="lead">{{post_intro}}</p>
+  <div>{{post_content}}</div>
+</article>
+[/entry]
+```
+
+<!-- {{{event_title}}} -->
 
 6. Add the detail to the module:
 <ul style="padding-left: 50px;">
   <li>In your Module, click <strong>Modify</strong></li>
-  <li>Under <strong>Websites Properties</strong>
-    <ul style="padding-left: 50px;">
-      <li>Click <strong>Upload Display Template</strong> and upload the detail.tpl</li>
-    </ul>
-  </li>
+  <li>Under <strong>Websites Properties</strong> click <strong>Upload Display Template</strong> and select the  <code>blog-detail.tpl</code></li>
   <li>Click <span class="text-blue">Submit</span></li>
 </ul>
 
-7. Map your Module to your page:
+7. To generate blog entry paths, map your **Module** to your page:
 <ul style="padding-left: 50px;">
   <li>In your Module, click <strong>Modify</strong></li>
   <li>Under <strong>Websites Properties</strong>
     <ul style="padding-left: 50px;">
-      <li>On <strong>Detail Page Template</strong>, select the .stml file for your detail page</li>
-      <li>Under <strong>Detail Folder Location</strong>, select the folder where your detail file is located</li>
+      <li>For <strong>Detail Page Template</strong>, select your detail page (<code>detail.stml</code>)</li>
+      <li>For <strong>Detail Folder Location</strong>, select the folder where your detail page is located (<code>blog</code>)</li>
     </ul>
   </li>
+  <li>Under <strong>Advanced</strong>, check <strong>Refresh routes and cache in background (on Submit)</strong> to generate routes for existing entries</li>
   <li>Click <span class="text-blue">Submit</span></li>
 </ul>
 
