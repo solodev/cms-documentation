@@ -42,7 +42,6 @@ These steps will guide you through the process of installing the News Module and
 <ul style="padding-left: 50px;">
   <li>Give your news module a name</li>
   <li>Select the News Module from the Module Picker</li>
-  <li>For the purpose of this tutorial, select <strong>Package:</strong> and use this <a href="/modules/news/news.zip" style="display: inline-flex; align-items: center;">zip file <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="#0488ce" style="margin-left: .4rem;"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg>.</a></li>
   <li>Click <span class="text-blue">Submit</span>.</li>
 </ul>
 
@@ -50,82 +49,57 @@ These steps will guide you through the process of installing the News Module and
 
 {% endtab %}
 
-{% tab title="Step 2: Create Your News List Page" %}
+{% tab title="Step 2: Add News to the index page" %}
 
-1. Navigate to `Websites > example.com > web files > content`
+For this tutorial, we'll create a news folder under **www**. You can add the news to any section you prefer.
+
+1. From **Modules**, click the back arrow
+
+2. In your CMS dashboard, click **Websites** in the left navigation menu and click your website
+
+3. Navigate to **www**
 <ul style="padding-left: 50px;">
-  <li><a href="/websites/folder-overview/add-folder/">Create a folder</a> called <code>news</code></li>
-  <li>In the news folder, <a href="/websites/folder-overview/add-file/">create a new code file</a> called <code>news-repeater.tpl</code></li>
+  <li>In <strong>Websites</strong>, click <strong>www</strong> in the left tree</li>
+  <li>Click the <strong>+ Add</strong> button and select <strong>Add Folder</strong></li>
 </ul>
 
-2. Add the news code using the example template provided below.
-
-```html news-repeater.tpl
-<div class="container my-6">
-  <div class="row text-center justify-content-center">
-    <div class="col-lg-8 col-xxl-7">
-      <h1>News</h1>
-      <p class="fs-5">The News module lets you customize your events with a clean, visual organization and update your published schedule with total ease.</p>
-    </div>
-  </div>
-  <div class="row mt-5">
-    [repeater id="" pages="10" display_type="news"]
-      <div class="col-lg-3 py-4 text-center">
-        [is_set value="{{news_image_alt_tag}}"]	
-          <img alt="{{news_image_alt_tag}}" src="[get_asset_file_url id='{{news_image}}']" class="img-fluid">
-        [/is_set]
-        [is_empty value="{{news_image_alt_tag}}"]
-          <img alt="{{event_title}}" class="img-fluid" src="[get_asset_file_url id='{{news_image}}']" />
-        [/is_empty]
-      </div>
-      <div class="col-lg-9 py-4">		
-        <h2>
-          <a class="mt-2 text-primary-color font-weight-bold" aria-label="link to {{event_title}}" href="{{path}}">{{event_title}}</a>
-        </h2>
-        
-        <p class="text-muted small">
-          [print_date format="F d, Y" timestamp="{{start_time}}"]
-        </p>
-
-        <p>{{news_intro}}</p>
-        
-        <p><a class="text-primary-color font-weight-bold" aria-label="read more about {{event_title}}" href="{{path}}">Read More</a></p>
-      </div>
-    [/repeater]
-  </div>
-</div>
-```
-
-<!-- {{{event_title}}} -->
-
-!!!danger Important!
-You need to add the ID number of your news module to the repeater shortcode within the `id=""` attribute.
-!!!
-
-3. Click <span class="text-blue">Publish</span>.
-
-4. Navigate to `Websites > example.com > www`
+4. [Add the folder](/websites/folder-overview/add-folder/)
 <ul style="padding-left: 50px;">
-  <li><a href="/websites/folder-overview/add-folder/">Create a folder</a> called <code>news</code></li>
-  <li>In the news folder, <a href="/websites/add-page/">create a page</a> called <code>index.stml</code></li>
-  <li>Give your page a Title, and select a Template (optional)</li>
+  <li>Name your folder <code>news</code> and give it the title <strong>News</strong></li>
+  <li>Click <span class="text-blue">Submit</span>.</li>
 </ul>
 
-5. [Insert your news repeater file](/websites/page-overview/#add-a-file-to-page) into the page you just created.
+5. In the news folder, [create a page](/websites/add-page/) called `index.stml`. Give your page a Title, and select a Template (optional).
 
-6. Click <span class="text-blue">Publish</span>.
+6. In the `index.stml`, find the vertical icon rail on the left edge of the page canvas. Module is the fourth icon from the top. Drag it onto an empty region of the canvas.
 
-7. Go to your website and refresh the page to see your news in action.
+<img src="../../../Images/modules/add-module-drag-and-drop.png" alt="Drag and drop modules" class="border mb-4">
+
+7. Search and select the news module. Click **Choose**. This will insert the news module into the page.
+
+8. Click **Publish** to make the page live.
 
 <img src="../../../Images/modules/news/news-list.jpg" alt="News listing page">
 
 {% endtab %}
 
-{% tab title="Step 3: Create Your News Detail Page" %}
+{% tab title="Step 3: Add News to the detail page" %}
 
-1. Navigate to `Websites > example.com > web files > content > news` and [create a new code file](/websites/folder-overview/add-file/) called `news-detail.tpl`.
+1. In the news folder, [create a page](/websites/add-page/) called `detail.stml`. Give your page a Title, and select a Template (optional).
 
-2. Add the news detail code using the example template provided below.
+2. In the `detail.stml`, find the vertical icon rail on the left edge of the page canvas. Module is the fourth icon from the top. Drag it onto an empty region of the canvas.
+
+<img src="../../../Images/modules/add-module-drag-and-drop.png" alt="Drag and drop modules" class="border mb-4">
+
+3. Search and select the news module. Click **Choose**. This will insert the news module into the page.
+
+4. Click **Publish**.
+
+!!!warning Note:
+Newer CMS versions already include a detail file in the News module. If yours does, skip to step 7.
+!!!
+
+5. On your computer, create a file named `news-detail.tpl` and add the code below.
 
 ```html news-detail.tpl
 <div class="container">
@@ -142,31 +116,33 @@ You need to add the ID number of your news module to the repeater shortcode with
 </div>
 ```
 
-3. Click <span class="text-blue">Publish</span>.
+<!-- {{{event_title}}} -->
 
-4. Navigate to `Websites > example.com > www > news` and [create a new page](/websites/add-page/) called `detail.stml`. Select a template (optional).
-
-5. [Insert your news detail file](/websites/page-overview/#add-a-file-to-page) into the page you just created.
-
-6. Click <span class="text-blue">Publish</span>.
-
-7. Map your Module to your page:
+6. Add the detail to the module:
 <ul style="padding-left: 50px;">
   <li>In your Module, click <strong>Modify</strong></li>
   <li>Under <strong>Websites Properties</strong>
     <ul style="padding-left: 50px;">
-      <li>On <strong>Detail Page Template</strong>, select the .stml file for your detail page</li>
-      <li>Under <strong>Detail Folder Location</strong>, select the folder where your detail file is located</li>
+      <li>Click <strong>Upload Display Template</strong> and upload <code>news-detail.tpl</code></li>
     </ul>
   </li>
   <li>Click <span class="text-blue">Submit</span></li>
 </ul>
 
-!!!danger Important!
-If you already have entries added to your module, their cached data (including the URL used to link to them) won't reflect the change until it's refreshed. To do this, go to **Modify**, scroll to Advanced, check the **Resync Cache (On Submit)** option, and then click <span class="text-blue">Submit</span> -- this refreshes every entry's cache without resaving the entries themselves, so it won't re-trigger assignment workflows, tickler emails, or change any entry's Modified date.
-!!!
+7. To generate news entry paths, map your **Module** to your page:
+<ul style="padding-left: 50px;">
+  <li>In your Module, click <strong>Modify</strong></li>
+  <li>Under <strong>Websites Properties</strong>
+    <ul style="padding-left: 50px;">
+      <li>For <strong>Detail Page Template</strong>, select your detail page (<code>detail.stml</code>)</li>
+      <li>For <strong>Detail Folder Location</strong>, select the folder where your detail page is located (<code>news</code>)</li>
+    </ul>
+  </li>
+  <li>Under <strong>Advanced</strong>, check <strong>Refresh routes and cache in background (on Submit)</strong> to generate routes for existing entries</li>
+  <li>Click <span class="text-blue">Submit</span></li>
+</ul>
 
-8. Go to your website, refresh the news page, and click on an entry
+8. Go to your website, refresh the news page, and click on an entry.
 
 <img src="../../../Images/modules/news/news-detail.jpg" alt="News Detail Page">
 
