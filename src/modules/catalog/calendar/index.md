@@ -85,7 +85,7 @@ For this tutorial, we'll create a calendar folder under **www**. You can add the
 
 8. Click **Publish** to make the page live.
 
-<img src="../../../Images/modules/calendar/calendar-page.jpg" alt="Calendar List Page" class="border mb-4">
+<!-- <img src="../../../Images/modules/calendar/calendar-page.jpg" alt="Calendar List Page" class="border mb-4"> -->
 
 {% endtab %}
 
@@ -156,6 +156,10 @@ Newer CMS versions already include a detail file in the Calendar module. If your
   <li>Under <strong>Advanced</strong>, check <strong>Refresh routes and cache in background (on Submit)</strong> to generate routes for existing entries</li>
   <li>Click <span class="text-blue">Submit</span></li>
 </ul>
+
+8. Go to your website, refresh the calendar page, and click on an entry.
+
+<!-- <img src="../../../Images/modules/calendar/calendar-page.jpg" alt="Calendar" style="width: 90%; margin-bottom: 20px;"> -->
 
 {% endtab %}
 
